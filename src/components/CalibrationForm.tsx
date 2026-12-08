@@ -253,7 +253,7 @@ export default function CalibrationForm({
                 setSeedList(
                     [...Array(0x10000).keys()].map((seed) => ({
                         initialSeed: seed,
-                        seedFrame: seed,
+                        seedTime: seed * 16,
                     }))
                 );
                 return;
@@ -295,7 +295,7 @@ export default function CalibrationForm({
 
     const targetSeed: FRLGContiguousSeedEntry =
         targetSeedIndex === -1
-            ? { initialSeed: 0xdead, seedFrame: 0 }
+            ? { initialSeed: 0xdead, seedTime: 0 }
             : seedList[targetSeedIndex];
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -421,11 +421,13 @@ export default function CalibrationForm({
                 <MenuItem value="fr_jpn_1_0">FireRed (JPN) (1.0)</MenuItem>
                 <MenuItem value="fr_jpn_1_1">FireRed (JPN) (1.1)</MenuItem>
                 <MenuItem value="fr_nx">Switch FireRed (ENG/SPA/FRE/ITA/GER)</MenuItem>
+                <MenuItem value="fr_jpn_nx">Switch FireRed (JPN)</MenuItem>
                 <MenuItem value="fr_mgba">FireRed (ENG) (MGBA 10.5)</MenuItem>
                 <MenuItem value="lg">LeafGreen (ENG)</MenuItem>
                 <MenuItem value="lg_eu">LeafGreen (SPA/FRE/ITA/GER)</MenuItem>
                 <MenuItem value="lg_jpn">LeafGreen (JPN)</MenuItem>
                 <MenuItem value="lg_nx">Switch LeafGreen (ENG/SPA/FRE/ITA/GER)</MenuItem>
+                <MenuItem value="lg_jpn_nx">Switch LeafGreen (JPN)</MenuItem>
                 <MenuItem value="lg_mgba">LeafGreen (ENG) (MGBA 10.5)</MenuItem>
             </TextField>
             {isFRLG && (
@@ -542,7 +544,7 @@ export default function CalibrationForm({
                 getOptionLabel={(item_) => {
                     const item = item_ as FRLGContiguousSeedEntry;
                     return `${hexSeed(item.initialSeed, 16)} (${frameToMS(
-                        item.seedFrame,
+                        item.seedTime / 16,
                         gameConsole
                     )}ms)`;
                 }}
@@ -822,6 +824,7 @@ export default function CalibrationForm({
                     }));
                 }}
                 value={calibrationFormState.nature}
+                helperText="Required for IV calculation"
                 select
                 fullWidth
             >
